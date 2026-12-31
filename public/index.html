@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -9,47 +10,235 @@
 </head>
 <body>
   <div class="app-shell">
+
     <aside class="sidebar">
-      <div class="brand"><div class="brand-mark">PO</div><div><strong>Phone Orders</strong><small>Reporting workspace</small></div></div>
-      <nav>
-        <a class="active" href="#dashboard"> <span>▦</span> Dashboard</a>
-        <a href="#upload"><span>⇧</span> Upload Reports</a>
-        <a href="#device-report"><span>▤</span> Device Wise Report</a>
-        <a href="#history"><span>◷</span> Historical Reports</a>
-      </nav>
-      <div class="sidebar-note"><span class="status-dot"></span> Cloud storage configured through Netlify Blobs</div>
-    </aside>
-    <main class="main">
-      <header class="topbar"><div><p class="eyebrow">OPERATIONS / REPORTING</p><h1>Phone Order Details</h1><p class="subhead">Dealer-wise device order intelligence</p></div><div class="top-actions"><span class="live-pill">● Report workspace</span></div></header>
-      <section id="dashboard" class="stats-grid">
-        <article class="stat-card"><span class="stat-label">Total devices ordered</span><strong id="statQty">—</strong><small>DEVICE category only</small></article>
-        <article class="stat-card"><span class="stat-label">Total order value</span><strong id="statValue">—</strong><small>Sum of Cost Ordered</small></article>
-        <article class="stat-card"><span class="stat-label">Dealers identified</span><strong id="statDealers">—</strong><small>From Calling Tree</small></article>
-        <article class="stat-card"><span class="stat-label">Device SKUs</span><strong id="statSkus">—</strong><small>Unique SKU count</small></article>
-      </section>
-      <section id="upload" class="panel">
-        <div class="section-heading"><div><p class="eyebrow">DATA MANAGEMENT</p><h2>Upload source files</h2><p>Upload the three Excel workbooks to generate the final Device Wise report.</p></div><span class="step-label">3 source files</span></div>
-        <div class="upload-grid">
-          <label class="upload-card"><span class="upload-icon">01</span><strong>Purchase Order Details</strong><small>Required sheet: Report Output1</small><input id="poFile" type="file" accept=".xlsx,.xls"></label>
-          <label class="upload-card"><span class="upload-icon">02</span><strong>Calling Tree</strong><small>Required sheet: ALL STORES</small><input id="callingFile" type="file" accept=".xlsx,.xls"></label>
-          <label class="upload-card"><span class="upload-icon">03</span><strong>EOL Device List</strong><small>Required sheet: MAIN SHEET</small><input id="eolFile" type="file" accept=".xlsx,.xls"></label>
+      <div class="brand">
+        <div class="brand-mark">PO</div>
+        <div>
+          <strong>Phone Orders</strong>
+          <small>Reporting workspace</small>
         </div>
-        <div class="upload-footer"><div><label for="adminPassword">Upload administrator password</label><input id="adminPassword" type="password" placeholder="Enter Netlify upload password" autocomplete="current-password"></div><button id="generateBtn" class="primary-btn">Generate Device Wise Report <span>→</span></button></div>
-        <div id="uploadMessage" class="message" role="status">Choose all three files to begin. Source files are processed in your browser; report snapshots are saved to cloud storage.</div>
+      </div>
+
+      <nav>
+        <a class="active" href="#dashboard">
+          <span>▦</span> Dashboard
+        </a>
+        <a href="#upload">
+          <span>⇧</span> Upload Reports
+        </a>
+        <a href="#device-report">
+          <span>▤</span> Device Wise Report
+        </a>
+        <a href="#history">
+          <span>◷</span> Historical Reports
+        </a>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="status-dot"></span>
+        Cloud storage configured through Netlify Blobs
+      </div>
+    </aside>
+
+    <main class="main">
+
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">OPERATIONS / REPORTING</p>
+          <h1>Phone Order Details</h1>
+          <p class="subhead">Dealer-wise device order intelligence</p>
+        </div>
+        <div class="top-actions">
+          <span class="live-pill">● Report workspace</span>
+        </div>
+      </header>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="stats-grid">
+
+        <article class="stat-card">
+          <span class="stat-label">Total devices ordered</span>
+          <strong id="statQty">—</strong>
+          <small>DEVICE category only</small>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Total order value</span>
+          <strong id="statValue">—</strong>
+          <small>Sum of Cost Ordered</small>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Dealers identified</span>
+          <strong id="statDealers">—</strong>
+          <small>From Calling Tree</small>
+        </article>
+
+        <article class="stat-card">
+          <span class="stat-label">Device SKUs</span>
+          <strong id="statSkus">—</strong>
+          <small>Unique SKU count</small>
+        </article>
+
       </section>
+
+      <!-- UPLOAD REPORTS -->
+      <section id="upload" class="panel">
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">DATA MANAGEMENT</p>
+            <h2>Upload source files</h2>
+            <p>Upload the three Excel workbooks to generate the final Device Wise report.</p>
+          </div>
+          <span class="step-label">3 source files</span>
+        </div>
+
+        <div class="upload-grid">
+
+          <label class="upload-card">
+            <span class="upload-icon">01</span>
+            <strong>Purchase Order Details</strong>
+            <small>Required sheet: Report Output1</small>
+            <input id="poFile" type="file" accept=".xlsx,.xls">
+          </label>
+
+          <label class="upload-card">
+            <span class="upload-icon">02</span>
+            <strong>Calling Tree</strong>
+            <small>Required sheet: ALL STORES</small>
+            <input id="callingFile" type="file" accept=".xlsx,.xls">
+          </label>
+
+          <label class="upload-card">
+            <span class="upload-icon">03</span>
+            <strong>EOL Device List</strong>
+            <small>Required sheet: MAIN SHEET</small>
+            <input id="eolFile" type="file" accept=".xlsx,.xls">
+          </label>
+
+        </div>
+
+        <div class="upload-footer">
+          <div>
+            <p><strong>Ready to generate your report?</strong></p>
+            <small>Select all three Excel files and click the button.</small>
+          </div>
+
+          <button id="generateBtn" class="primary-btn">
+            Generate Device Wise Report <span>→</span>
+          </button>
+        </div>
+
+        <div id="uploadMessage" class="message" role="status">
+          Choose all three files to begin. Source files are processed in your browser; report snapshots are saved to cloud storage.
+        </div>
+
+      </section>
+
+      <!-- DEVICE WISE REPORT -->
       <section id="device-report" class="panel">
-        <div class="section-heading report-heading"><div><p class="eyebrow">FINAL OUTPUT</p><h2>Device Wise Report</h2><p>All dealers · Product Category = DEVICE</p></div><button id="downloadBtn" class="secondary-btn" disabled>↓ Export Excel</button></div>
-        <div class="filters"><label>Dealer<select id="dealerFilter"><option value="">All dealers</option></select></label><label>Search device / SKU<input id="searchInput" type="search" placeholder="Search device or SKU"></label><span id="reportMeta" class="report-meta">No report loaded</span></div>
-        <div class="table-wrap"><table><thead><tr><th>Dealer</th><th>Device Name</th><th>Vendor SKU</th><th>EOL Status</th><th class="num">Unit Cost</th><th class="num">Order Qty</th><th class="num">Order Value</th></tr></thead><tbody id="reportBody"><tr><td colspan="7" class="empty">Upload your three source files to generate a report.</td></tr></tbody><tfoot id="reportFoot"></tfoot></table></div>
+
+        <div class="section-heading report-heading">
+          <div>
+            <p class="eyebrow">FINAL OUTPUT</p>
+            <h2>Device Wise Report</h2>
+            <p>All dealers · Product Category = DEVICE</p>
+          </div>
+
+          <button id="downloadBtn" class="secondary-btn" disabled>
+            ↓ Export Excel
+          </button>
+        </div>
+
+        <div class="filters">
+
+          <label>
+            Dealer
+            <select id="dealerFilter">
+              <option value="">All dealers</option>
+            </select>
+          </label>
+
+          <label>
+            Search device / SKU
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search device or SKU"
+            >
+          </label>
+
+          <span id="reportMeta" class="report-meta">
+            No report loaded
+          </span>
+
+        </div>
+
+        <div class="table-wrap">
+          <table>
+
+            <thead>
+              <tr>
+                <th>Dealer</th>
+                <th>Device Name</th>
+                <th>Vendor SKU</th>
+                <th>EOL Status</th>
+                <th class="num">Unit Cost</th>
+                <th class="num">Order Qty</th>
+                <th class="num">Order Value</th>
+              </tr>
+            </thead>
+
+            <tbody id="reportBody">
+              <tr>
+                <td colspan="7" class="empty">
+                  Upload your three source files to generate a report.
+                </td>
+              </tr>
+            </tbody>
+
+            <tfoot id="reportFoot"></tfoot>
+
+          </table>
+        </div>
+
         <div id="unmatchedBox" class="warning-box hidden"></div>
+
       </section>
+
+      <!-- HISTORICAL REPORTS -->
       <section id="history" class="panel">
-        <div class="section-heading"><div><p class="eyebrow">CLOUD ARCHIVE</p><h2>Historical reports</h2><p>Each successful generation is retained as a separate snapshot.</p></div><button id="refreshHistory" class="secondary-btn">↻ Refresh</button></div>
-        <div id="historyList" class="history-list"><div class="empty">Loading historical reports…</div></div>
+
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">CLOUD ARCHIVE</p>
+            <h2>Historical reports</h2>
+            <p>Each successful generation is retained as a separate snapshot.</p>
+          </div>
+
+          <button id="refreshHistory" class="secondary-btn">
+            ↻ Refresh
+          </button>
+        </div>
+
+        <div id="historyList" class="history-list">
+          <div class="empty">
+            Loading historical reports…
+          </div>
+        </div>
+
       </section>
-      <footer>Phone Order Details · Netlify-hosted · Historical snapshots stored in Netlify Blobs</footer>
+
+      <footer>
+        Phone Order Details · Netlify-hosted · Historical snapshots stored in Netlify Blobs
+      </footer>
+
     </main>
   </div>
+
   <script type="module" src="/js/app.js"></script>
+
 </body>
 </html>
